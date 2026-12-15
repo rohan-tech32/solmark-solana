@@ -1,0 +1,36 @@
+{
+  "name": "solmark",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/decode-assets.mjs",
+    "dev": "next dev -p 3220",
+    "build": "next build",
+    "start": "next start -p 3220",
+    "lint": "next lint",
+    "test": "node --test tests/*.test.mjs",
+    "prebuild": "node scripts/decode-assets.mjs"
+  },
+  "dependencies": {
+    "@solana/wallet-adapter-base": "^0.9.27",
+    "@solana/wallet-adapter-phantom": "^0.9.30",
+    "@solana/wallet-adapter-react": "^0.15.39",
+    "@solana/wallet-adapter-react-ui": "^0.9.39",
+    "@solana/wallet-adapter-solflare": "^0.6.34",
+    "@solana/wallet-adapter-wallets": "^0.19.37",
+    "@solana/web3.js": "^1.98.4",
+    "lucide-react": "^0.469.0",
+    "next": "^15.3.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

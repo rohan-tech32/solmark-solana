@@ -1,0 +1,38 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+.env.local
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+# Standalone test file for manual preview, not part of the submission
+solmark-test-v5.html
+solmark-test-v6.html
+
+# Design mockups for preview, not part of the submission
+mockups/
+solmark-test-v7.html
+solmark-test-v8.html
+solmark-test-v9.html
+solmark-test-v10.html
+solmark-test-v9b.html
+solmark-test-v11.html
+solmark-test-v12.html
+solmark-test-v13.html
+solmark-test-v14.html
+screenshots/solmark-v14-bottom-*.png
+screenshots/solmark-v14-qr-*.png
+solmark-test-v15.html
+solmark-test-v16.html
+solmark-test-v17.html
+solmark-test-v18.html
+screenshots/solmark-v18-defect-*.png
+screenshots/solmark-v18-sample-*.png
+
+# Decoded from data/ bundles at build time
+public/tokens/
+screenshots/*.jpg

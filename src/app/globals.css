@@ -1,0 +1,1046 @@
+@import "@solana/wallet-adapter-react-ui/styles.css";
+@import "tailwindcss";
+
+/* Solmark v14: Deep Aurora, living icons and transitions. chosen by rohan (mockup D).
+   Deep navy violet page, aurora light, fine grain, dark glass cards,
+   glowing gold mint violet chart, purple accent. */
+
+:root {
+  --bg: #141038;
+  --surface: rgba(255, 255, 255, 0.07);
+  --ink: #f5f3ff;
+  --ink-2: #b6b0dc;
+  --border: rgba(255, 255, 255, 0.14);
+  --divider: rgba(255, 255, 255, 0.10);
+  --positive: #2ee6a8;
+  --negative: #ff7a90;
+  --warning: #ffd166;
+  --gold: #ffd166;
+  --accent: #7c4dff;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: #141038;
+  /* Deep Aurora background: violet light top right, mint light on the left,
+     pink light bottom right, fine grain texture over a deep navy violet base.
+     Designed and alive, cards stay readable on top. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E"),
+    radial-gradient(900px 520px at 85% -10%, rgba(124, 77, 255, 0.50), transparent 60%),
+    radial-gradient(800px 500px at -10% 30%, rgba(0, 214, 178, 0.28), transparent 60%),
+    radial-gradient(700px 600px at 110% 90%, rgba(255, 92, 168, 0.22), transparent 60%),
+    linear-gradient(160deg, #0a0e2a 0%, #131038 45%, #1d0f3d 100%);
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+  color: var(--ink);
+}
+/* Buttons and links inherit the light theme text. Without this, browser
+   default button text is black on the dark glass (legend chips, FAQ). */
+button, a { color: inherit; }
+main, header { position: relative; z-index: 1; }
+header { z-index: 40; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.045));
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(2, 0, 24, 0.45);
+  backdrop-filter: blur(18px);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 30px 68px rgba(2, 0, 24, 0.55);
+  }
+}
+
+/* Aurora hero: violet and mint light over deep glass, signature of direction D. */
+.hero-navy {
+  position: relative;
+  overflow: clip;
+  border-radius: 30px;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.20);
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(255,255,255,0.16), transparent 60%),
+    linear-gradient(140deg, rgba(124,77,255,0.32), rgba(0,194,168,0.14) 60%, rgba(255,255,255,0.05));
+  box-shadow: 0 24px 60px rgba(2, 0, 24, 0.45);
+  backdrop-filter: blur(18px);
+}
+.hero-navy .hero-muted { color: #cfc9f2; }
+.hero-navy .hero-faint { color: #a49ad6; }
+
+/* Solid bucket and progress colours. No patterns, no hatch. */
+.tex-cash { background: linear-gradient(90deg, #2f7de1, #4a9bf5); box-shadow: 0 0 12px rgba(74,155,245,0.55); }
+.tex-core { background: linear-gradient(90deg, #ffd166, #ffb84a); box-shadow: 0 0 12px rgba(255,209,102,0.5); }
+.tex-longtail { background: linear-gradient(90deg, #ff6a3d, #ff8a5c); box-shadow: 0 0 12px rgba(255,106,61,0.5); }
+.tex-saved { background: linear-gradient(90deg, #00c2a8, #2ee6a8); box-shadow: 0 0 12px rgba(46,230,168,0.5); }
+.tex-wallet { background: linear-gradient(90deg, #7c4dff, #9d7bff); box-shadow: 0 0 12px rgba(124,77,255,0.55); }
+.bar-track {
+  background: rgba(255,255,255,0.14);
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(2,0,24,0.35);
+}
+.bar-fill {
+  transition: width 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tinted allocation pill cards. */
+.bucket-cash { background: rgba(74,155,245,0.13); }
+.bucket-core { background: rgba(255,209,102,0.11); }
+.bucket-longtail { background: rgba(255,106,61,0.12); }
+.bucket-cash .bucket-bar { background: rgba(255,255,255,0.14); }
+.bucket-core .bucket-bar { background: rgba(255,255,255,0.14); }
+.bucket-longtail .bucket-bar { background: rgba(255,255,255,0.14); }
+
+/* Token cards inside the holdings grid. */
+.token-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.045));
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, background 200ms ease;
+}
+@media (hover: hover) {
+  .token-card:hover {
+    background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+    transform: translateY(-3px);
+    box-shadow: 0 24px 52px rgba(2, 0, 24, 0.5);
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #7c4dff, #00c2a8);
+  border: none;
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(124, 77, 255, 0.45);
+  transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(124, 77, 255, 0.55);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.4);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-gold {
+  background: #ffffff;
+  border: none;
+  color: #1a1240;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(124, 77, 255, 0.45);
+  transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(124, 77, 255, 0.55);
+}
+.btn-gold:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-dark {
+  background: #7c4dff;
+  border: none;
+  color: #ffffff;
+  border-radius: 999px;
+  transition: transform 120ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+.btn-dark:hover:not(:disabled) {
+  background: #8a5fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(124, 77, 255, 0.45);
+}
+.btn-dark:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.07);
+  color: var(--ink);
+  border-radius: 999px;
+  transition: border-color 160ms ease, background 160ms ease, transform 120ms ease;
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.11);
+  transform: translateY(-1px);
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.chip {
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.07);
+  color: #cfc9f2;
+  border-radius: 999px;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.chip:hover {
+  border-color: rgba(255,255,255,0.32);
+  transform: translateY(-1px);
+}
+.chip:active {
+  transform: scale(0.96);
+}
+.chip[data-active="true"] {
+  background: #7c4dff;
+  color: #ffffff;
+  border-color: #7c4dff;
+}
+
+/* Legend chips that hide or show a chart line. */
+.legend-chip {
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.07);
+  color: var(--ink);
+  border-radius: 999px;
+  transition: background 160ms ease, opacity 160ms ease, transform 120ms ease;
+}
+.legend-chip:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+.legend-chip:active { transform: scale(0.96); }
+.legend-chip[data-hidden="true"] { opacity: 0.42; }
+
+/* Range selector pill group. */
+.range-track {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 4px;
+}
+.range-btn {
+  border: none;
+  background: transparent;
+  color: #b6b0dc;
+  border-radius: 999px;
+  transition: background 180ms ease, color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+}
+.range-btn:hover { color: var(--ink); }
+.range-btn:active { transform: scale(0.94); }
+.range-btn[data-active="true"] {
+  background: #7c4dff;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(124, 77, 255, 0.5);
+}
+
+.tab-track {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(2, 0, 24, 0.4);
+}
+.tab-btn {
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #b6b0dc;
+  transition: background 200ms ease, color 200ms ease, transform 120ms ease, box-shadow 200ms ease;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn:active { transform: scale(0.96); }
+.tab-btn[data-active="true"] {
+  background: #7c4dff;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(124, 77, 255, 0.45);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #9d7bff;
+  outline-offset: 2px;
+}
+
+input,
+select {
+  outline: none;
+}
+input:focus,
+select:focus {
+  border-color: #9d7bff !important;
+  box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.30);
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.chart-line {
+  stroke-dasharray: 1;
+  animation: draw-line 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes chart-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.chart-area {
+  animation: chart-fade 900ms ease 250ms backwards;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.view-enter {
+  animation: view-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.78); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 850ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.card-hero, .card-goal, .card-pool { background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.045)); }
+
+.app-header {
+  background: rgba(16, 12, 48, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px);
+}
+.app-footer {
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(14px);
+  color: #b6b0dc;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 20px 22px;
+}
+.app-footer p { color: #b6b0dc; }
+
+/* Icon chips: violet glass discs, one family. */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(124,77,255,0.24);
+  color: #d9ccff;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.icon-chip-gold { background: rgba(124,77,255,0.24); color: #d9ccff; }
+*:hover > .icon-chip { transform: translateY(-1px) rotate(-3deg) scale(1.06); }
+
+.disc { transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes stack-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.7); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stack-pop { animation: stack-pop 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.stack-pop:nth-child(2) { animation-delay: 70ms; }
+.stack-pop:nth-child(3) { animation-delay: 140ms; }
+.stack-pop:nth-child(4) { animation-delay: 210ms; }
+.stack-pop:nth-child(5) { animation-delay: 280ms; }
+.hero-navy > * { animation: rise-in 620ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.hero-navy > *:nth-child(2) { animation-delay: 80ms; }
+.hero-navy > *:nth-child(3) { animation-delay: 160ms; }
+.hero-navy > *:nth-child(4) { animation-delay: 240ms; }
+.hero-navy > *:nth-child(5) { animation-delay: 320ms; }
+.token-card:hover .disc, li:hover .disc { transform: scale(1.08) rotate(-2deg); }
+
+@keyframes logo-pulse { 0%, 100% { r: 5; opacity: 1; } 50% { r: 6.2; opacity: 0.8; } }
+.logo-dot { animation: logo-pulse 2.2s ease-in-out infinite; }
+
+/* Wallet adapter, restyled to the Deep Aurora theme. */
+.wallet-adapter-button {
+  background: linear-gradient(120deg, #7c4dff, #00c2a8) !important;
+  border: none !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  height: 42px !important;
+  padding: 0 18px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  box-shadow: 0 10px 26px rgba(124, 77, 255, 0.45);
+  transition: transform 120ms ease, filter 160ms ease !important;
+}
+.wallet-adapter-button:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.wallet-adapter-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+.wallet-adapter-modal-wrapper {
+  background: #1b1445 !important;
+  color: #f5f3ff !important;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 24px !important;
+  font-family: inherit !important;
+}
+.wallet-adapter-modal-title { color: #f5f3ff !important; }
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: rgba(255,255,255,0.08) !important;
+  color: #f5f3ff !important;
+  box-shadow: none;
+}
+.wallet-adapter-modal-list .wallet-adapter-button:hover { background: rgba(124,77,255,0.30) !important; }
+.wallet-adapter-dropdown-list {
+  background: #1b1445 !important;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 18px !important;
+}
+.wallet-adapter-dropdown-list-item { color: #f5f3ff !important; }
+.wallet-adapter-dropdown-list-item:hover { background: rgba(124,77,255,0.28) !important; }
+
+button svg,
+a svg {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  button:hover svg,
+  a:hover svg {
+    transform: translateY(-1px) scale(1.1);
+  }
+}
+main section.rise-in:nth-of-type(2) { animation-delay: 60ms; }
+main section.rise-in:nth-of-type(3) { animation-delay: 120ms; }
+main section.rise-in:nth-of-type(4) { animation-delay: 180ms; }
+main section.rise-in:nth-of-type(5) { animation-delay: 240ms; }
+
+/* Designed form controls: large radius, clean surfaces. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(255,255,255,0.08);
+  color: #f5f3ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23f5f3ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px !important;
+  cursor: pointer;
+}
+input[type="number"],
+input[type="text"],
+input:not([type]),
+select {
+  background-color: rgba(255,255,255,0.08);
+  color: #f5f3ff;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+input[type="number"]:focus,
+input[type="text"]:focus,
+input:not([type]):focus,
+select:focus {
+  background-color: rgba(255,255,255,0.12);
+}
+input::placeholder { color: #8f88c4; }
+select option { background: #1b1445; color: #f5f3ff; }
+input[type="range"] {
+  cursor: pointer;
+  height: 28px;
+  accent-color: #7c4dff;
+}
+@media (max-width: 640px) {
+  .chip,
+  .tab-btn,
+  .btn-primary,
+  .btn-dark,
+  .btn-ghost,
+  .legend-chip,
+  .range-btn {
+    min-height: 44px;
+  }
+  .wallet-adapter-button {
+    height: 44px !important;
+  }
+  select,
+  input[type="number"],
+  input:not([type]) {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .chart-area,
+  .rise-in,
+  .view-enter,
+  .bar-grow,
+  .pulse-dot,
+  .logo-dot,
+  .stack-pop,
+  .hero-navy > * {
+    animation: none;
+  }
+  .card,
+  .token-card,
+  .btn-primary,
+  .btn-dark,
+  .btn-ghost,
+  .chip,
+  .legend-chip,
+  .range-btn,
+  .tab-btn,
+  .bar-fill,
+  .icon-chip,
+  .disc,
+  button svg,
+  a svg {
+    transition: none;
+  }
+  .card:hover,
+  .token-card:hover,
+  .btn-primary:hover:not(:disabled),
+  .btn-dark:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled),
+  .chip:hover,
+  .legend-chip:hover,
+  .tab-btn:hover,
+  button:hover svg,
+  a:hover svg {
+    transform: none;
+  }
+  .chart-live-halo {
+    display: none;
+  }
+}
+
+/* Small phones: logo, currency, and wallet stay on one top row. */
+@media (max-width: 480px) {
+  .app-logo svg { width: 32px; height: 32px; }
+  .app-wordmark { font-size: 18px; }
+  #currency-select { padding-left: 10px; padding-right: 6px; }
+  .wallet-adapter-button { padding: 0 10px !important; font-size: 13px !important; }
+}
+@media (max-width: 400px) {
+  .tab-btn { font-size: 11.5px; padding-left: 3px; padding-right: 3px; }
+}
+@media (max-width: 340px) {
+  .app-wordmark { display: none; }
+  .tab-btn { font-size: 10.5px; }
+}
+
+/* ===== v13 living motion layer =====
+   Tasteful and smooth: slow aurora drift, breathing hero glow, floating
+   token stack, icon pops, shine sweeps, stagger entrances, feedback pops.
+   One easing family, no bounce, no shake. Reduced motion turns it all off. */
+
+/* Aurora light slowly drifts: gradient positions ease back and forth.
+   No fixed layer, so full page screenshots have no seam. Grain stays static. */
+body {
+  background-size: 160px 160px, 150% 150%, 150% 150%, 150% 150%, 100% 100%;
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift {
+  from { background-position: 0 0, 88% -6%, -6% 34%, 112% 92%, 0 0; }
+  to { background-position: 0 0, 76% 6%, 6% 24%, 100% 80%, 0 0; }
+}
+
+/* Hero glow breathes very subtly. Content stays above it. */
+.hero-navy::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 62%;
+  height: 120%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(157, 123, 255, 0.38), rgba(0, 194, 168, 0.14) 55%, transparent 72%);
+  animation: hero-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes hero-breathe {
+  from { opacity: 0.55; transform: scale(1) translate3d(0, 0, 0); }
+  to { opacity: 1; transform: scale(1.12) translate3d(-2%, 2%, 0); }
+}
+.hero-navy > * { position: relative; z-index: 1; }
+
+/* Living token stack: gentle idle float with stagger and a soft glow. */
+.token-stack .disc {
+  animation: floaty 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(124, 77, 255, 0.45));
+}
+.token-stack > *:nth-child(2) .disc { animation-delay: 0.65s; }
+.token-stack > *:nth-child(3) .disc { animation-delay: 1.3s; }
+.token-stack > *:nth-child(4) .disc { animation-delay: 1.95s; }
+.token-stack > *:nth-child(5) .disc { animation-delay: 2.6s; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (hover: hover) {
+  .token-stack > *:hover .disc { animation-play-state: paused; transform: translateY(-4px) scale(1.1); }
+  .token-card:hover .disc, li:hover .disc { transform: scale(1.1) rotate(-3deg); }
+  .legend-chip:hover .disc { transform: scale(1.14) rotate(-3deg); }
+}
+.legend-chip .disc { transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Icon chips: lift, tilt, glow. Selected goal target pulses a ring. */
+.icon-chip {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, background 220ms ease;
+}
+@media (hover: hover) {
+  *:hover > .icon-chip {
+    transform: translateY(-2px) rotate(-4deg) scale(1.08);
+    box-shadow: 0 8px 20px rgba(124, 77, 255, 0.45);
+  }
+}
+.goal-card { transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 320ms ease; }
+.goal-card[data-active="true"] .icon-chip { animation: target-pulse 2.4s ease-in-out infinite; }
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(157, 123, 255, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(157, 123, 255, 0); }
+}
+
+/* Tabs carry icons; the active icon pops once. */
+.tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.tab-btn svg { flex-shrink: 0; }
+.tab-btn[data-active="true"] svg { animation: icon-pop 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.chip[data-active="true"], .range-btn[data-active="true"] { animation: icon-pop 360ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes icon-pop {
+  0% { transform: scale(0.82); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+/* Shine sweep on primary buttons and the wallet button. */
+.btn-primary, .btn-gold, .btn-dark, .wallet-adapter-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary::after, .btn-gold::after, .btn-dark::after, .wallet-adapter-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.38) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-primary:hover:not(:disabled)::after,
+.btn-gold:hover:not(:disabled)::after,
+.btn-dark:hover:not(:disabled)::after,
+.wallet-adapter-button:hover::after,
+.wallet-adapter-button:focus-visible::after {
+  transform: translateX(130%);
+}
+
+/* CTA arrows slide on hover. */
+.cta-arrow { transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+  button:hover .cta-arrow, a:hover .cta-arrow { transform: translateX(4px); }
+}
+
+/* Stagger entrance for grids: buckets, comparison, holdings, goals, steps. */
+.stagger > * { animation: rise-in 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+.stagger > *:nth-child(8) { animation-delay: 420ms; }
+
+/* Feedback pops: copy check, quote, payload, banners, saved tick. */
+.feedback-pop, .pop-in { animation: pop-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.copy-morph { display: inline-flex; align-items: center; gap: 6px; animation: pop-in 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+/* Chart series fade for legend toggle; tooltip pops in. */
+.chart-series { transition: opacity 550ms ease; }
+.chart-series[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.chart-tooltip-anim { animation: pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards; transition: left 140ms ease-out; }
+
+/* Wallet modal and dropdown fade and scale in. */
+.wallet-adapter-modal-wrapper, .wallet-adapter-dropdown-list { animation: modal-in 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Focus rings grow in smoothly. */
+button, a, input, select { transition-property: transform, box-shadow, background-color, border-color, color, filter, opacity; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  box-shadow: 0 0 0 5px rgba(124, 77, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-navy::before { display: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 640px) {
+  .tab-btn svg { display: none; }
+}
+
+/* ===== v16 living deep space background, original =====
+   v14 Deep Aurora sky, but the stars are clearly alive: individual
+   stars twinkle on different rhythms, two layers drift in perceptible
+   parallax, shooting stars cross the hero, a satellite travels the
+   orbit ring, and the nebula breathes. Inspired by the feeling of
+   space only. No copied assets or layout. Cards and text stay on top
+   and readable. Reduced motion: the sky holds still. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -70px 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Far stars: small, many, gentle glow, clearly twinkling as one deep layer. */
+body::before {
+  background-image:
+    radial-gradient(circle at 24px 38px, rgba(255,255,255,0.95) 0 1.2px, rgba(255,255,255,0.25) 2px, transparent 3.4px),
+    radial-gradient(circle at 118px 86px, rgba(207,201,242,0.9) 0 1.1px, transparent 2.6px),
+    radial-gradient(circle at 196px 22px, rgba(255,255,255,0.85) 0 1px, transparent 2.4px),
+    radial-gradient(circle at 64px 150px, rgba(157,123,255,0.95) 0 1.3px, rgba(157,123,255,0.3) 2.2px, transparent 3.8px),
+    radial-gradient(circle at 164px 178px, rgba(255,255,255,0.9) 0 1.2px, transparent 2.8px),
+    radial-gradient(circle at 228px 128px, rgba(94,242,184,0.85) 0 1.1px, transparent 2.6px),
+    radial-gradient(circle at 40px 222px, rgba(255,255,255,0.8) 0 1px, transparent 2.4px),
+    radial-gradient(circle at 142px 238px, rgba(255,209,102,0.85) 0 1.1px, transparent 2.6px),
+    radial-gradient(circle at 88px 60px, rgba(255,255,255,0.7) 0 0.9px, transparent 2.2px),
+    radial-gradient(circle at 240px 200px, rgba(207,201,242,0.75) 0 0.9px, transparent 2.2px);
+  background-size: 260px 260px;
+  animation: star-twinkle-far 3.4s ease-in-out infinite alternate, star-drift-far 44s linear infinite alternate;
+}
+/* Near stars: brighter with halos, drifting the other way, faster. */
+body::after {
+  background-image:
+    radial-gradient(circle at 52px 64px, rgba(255,255,255,1) 0 1.9px, rgba(255,255,255,0.35) 3px, transparent 5.5px),
+    radial-gradient(circle at 210px 40px, rgba(255,255,255,0.95) 0 1.5px, transparent 3.4px),
+    radial-gradient(circle at 320px 110px, rgba(157,123,255,1) 0 1.8px, rgba(157,123,255,0.35) 3px, transparent 5.5px),
+    radial-gradient(circle at 130px 196px, rgba(94,242,184,0.95) 0 1.4px, transparent 3.2px),
+    radial-gradient(circle at 268px 250px, rgba(255,255,255,0.95) 0 1.6px, rgba(255,255,255,0.3) 2.8px, transparent 5px),
+    radial-gradient(circle at 372px 300px, rgba(255,209,102,0.95) 0 1.4px, transparent 3.2px),
+    radial-gradient(circle at 84px 330px, rgba(255,255,255,0.9) 0 1.3px, transparent 3px),
+    radial-gradient(circle at 340px 372px, rgba(207,201,242,0.9) 0 1.4px, transparent 3.2px),
+    radial-gradient(circle at 170px 90px, rgba(255,255,255,0.85) 0 1.2px, transparent 2.8px),
+    radial-gradient(circle at 30px 250px, rgba(157,123,255,0.85) 0 1.2px, transparent 2.8px);
+  background-size: 420px 420px;
+  animation: star-twinkle-near 2.6s ease-in-out infinite alternate, star-drift-near 32s linear infinite alternate;
+}
+@keyframes star-twinkle-far { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes star-twinkle-near { from { opacity: 1; } to { opacity: 0.4; } }
+@keyframes star-drift-far { from { transform: translate3d(0, -26px, 0); } to { transform: translate3d(-16px, 26px, 0); } }
+@keyframes star-drift-near { from { transform: translate3d(14px, 20px, 0); } to { transform: translate3d(-20px, -24px, 0); } }
+
+/* Individual living stars over the two deep layers. Each star twinkles
+   opacity and scale on its own rhythm; bright ones carry a soft glow. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.starfield-layer { position: absolute; inset: -4% -2%; }
+.starfield-far { animation: starfield-parallax-far 38s ease-in-out infinite alternate; }
+.starfield-near { animation: starfield-parallax-near 26s ease-in-out infinite alternate; }
+@keyframes starfield-parallax-far {
+  from { transform: translate3d(0, -14px, 0); }
+  to { transform: translate3d(-22px, 16px, 0); }
+}
+@keyframes starfield-parallax-near {
+  from { transform: translate3d(18px, 12px, 0); }
+  to { transform: translate3d(-26px, -18px, 0); }
+}
+.star {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0.25;
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.star-bright {
+  box-shadow: 0 0 10px 2px currentColor, 0 0 26px 6px rgba(157, 123, 255, 0.35);
+}
+@keyframes star-twinkle {
+  0% { opacity: 0.15; transform: scale(0.65); }
+  45% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.4); }
+}
+
+/* Hero orbit ring and small original planet glow. The ring holds still
+   so the satellite can travel exactly along it. */
+.hero-navy::after {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  right: -190px;
+  top: -330px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 18% 82%, rgba(94,242,184,0.95) 0 5px, rgba(94,242,184,0.35) 6px 12px, transparent 20px),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(157,123,255,0.10) 78%, transparent 92%);
+  transform: rotate(-16deg) scaleY(0.46);
+  pointer-events: none;
+}
+/* Satellite travelling the orbit ring: same box and tilt as the ring,
+   spinning inside the ellipse so the dot follows the ring line. */
+.hero-navy .orbit-satellite {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  right: -190px;
+  top: -330px;
+  pointer-events: none;
+  animation: orbit-travel 16s linear infinite;
+}
+.hero-navy .orbit-satellite-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ffd166;
+  box-shadow: 0 0 12px 3px rgba(255, 209, 102, 0.75), 0 0 30px 8px rgba(255, 209, 102, 0.3);
+  transform: translate(-50%, -50%);
+}
+@keyframes orbit-travel {
+  from { transform: rotate(-16deg) scaleY(0.46) rotate(0deg); }
+  to { transform: rotate(-16deg) scaleY(0.46) rotate(360deg); }
+}
+
+/* Shooting stars across the hero sky: three elegant streaks on
+   different clocks, so one crosses every few seconds. */
+.hero-navy .shooting-star {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(157,123,255,0.5), transparent);
+  box-shadow: 0 0 12px rgba(207, 201, 242, 0.8);
+  transform: rotate(-24deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: shooting-star 7s ease-in-out infinite;
+}
+.hero-navy .shooting-star::before,
+.hero-navy .shooting-star::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(94,242,184,0.45), transparent);
+  box-shadow: 0 0 10px rgba(94, 242, 184, 0.7);
+  opacity: 0;
+}
+.hero-navy .shooting-star::before {
+  width: 110px;
+  top: 90px;
+  right: 260px;
+  animation: shooting-star 9.5s ease-in-out 3.2s infinite;
+}
+.hero-navy .shooting-star::after {
+  width: 90px;
+  top: -70px;
+  right: -180px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,209,102,0.45), transparent);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.7);
+  animation: shooting-star 12s ease-in-out 6.4s infinite;
+}
+@keyframes shooting-star {
+  0%, 68% { opacity: 0; transform: rotate(-24deg) translate3d(70px, -30px, 0); }
+  74% { opacity: 1; }
+  86%, 100% { opacity: 0; transform: rotate(-24deg) translate3d(-260px, 116px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero-navy::after, .hero-navy .shooting-star,
+  .hero-navy .shooting-star::before, .hero-navy .shooting-star::after,
+  .hero-navy .orbit-satellite, .starfield-layer, .star {
+    animation: none !important;
+  }
+  .hero-navy .shooting-star { display: none; }
+  .star { opacity: 0.8; }
+}
+
+/* ===== v17 living Solmark logo, detailed moon, deeper nebula ===== */
+/* Logo enters with a pop, hover turns and grows a little. The mint Sol dot
+   pulses with a halo, and a gold shine sweeps along the S every few
+   seconds. Wordmark stays still. Reduced motion: all still. */
+.app-logo .logo-mark {
+  animation: logo-pop 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 6px 16px rgba(124, 77, 255, 0.45));
+}
+@keyframes logo-pop {
+  0% { transform: scale(0.6) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@media (hover: hover) {
+  .app-logo:hover .logo-mark { transform: scale(1.1) rotate(-5deg); }
+}
+.app-logo .logo-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-dot-pulse 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(20, 241, 149, 0.9));
+}
+@keyframes logo-dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.82; }
+}
+.app-logo .logo-shine {
+  opacity: 0.85;
+  animation: logo-shine-sweep 3.4s ease-in-out infinite;
+}
+@keyframes logo-shine-sweep {
+  0%, 12% { stroke-dashoffset: 150; opacity: 0; }
+  30% { opacity: 0.9; }
+  78%, 100% { stroke-dashoffset: -10; opacity: 0; }
+}
+
+/* Detailed original moon in the hero sky: crater texture from layered
+   radial gradients, elegant terminator shadow on the lower right, layered
+   halo, slow float and breathe, thin nebula cloud drifting across it.
+   Not a plain circle, not a generic blob. */
+.hero-navy > .moon-wrap {
+  position: absolute;
+  z-index: 0;
+  top: 26px;
+  right: 44px;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  animation: moon-float 9s ease-in-out infinite alternate;
+}
+@keyframes moon-float {
+  from { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+  to { transform: translate3d(-7px, -11px, 0) rotate(1.2deg); }
+}
+.moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,252,240,0.95) 0 7%, transparent 16%),
+    radial-gradient(circle at 62% 44%, rgba(168,160,196,0.55) 0 6%, rgba(120,112,160,0.28) 8%, transparent 12%),
+    radial-gradient(circle at 42% 58%, rgba(150,142,182,0.5) 0 5%, rgba(110,102,150,0.25) 7%, transparent 11%),
+    radial-gradient(circle at 70% 68%, rgba(140,132,172,0.45) 0 4%, transparent 8%),
+    radial-gradient(circle at 28% 72%, rgba(160,152,190,0.4) 0 3.4%, transparent 7%),
+    radial-gradient(circle at 54% 22%, rgba(175,167,205,0.45) 0 3%, transparent 6%),
+    radial-gradient(circle at 36% 34%, #fdf8e8 0%, #efe6cf 34%, #d9cdb2 58%, #b3a888 82%, #8d8268 100%);
+  box-shadow:
+    inset -18px -14px 30px rgba(24, 16, 64, 0.55),
+    inset 6px 8px 18px rgba(255, 252, 235, 0.65),
+    0 0 22px 4px rgba(253, 240, 200, 0.35),
+    0 0 54px 14px rgba(255, 209, 102, 0.20),
+    0 0 110px 34px rgba(157, 123, 255, 0.22);
+  animation: moon-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes moon-breathe {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.09); }
+}
+/* Terminator: soft shadow sweeping the lower right limb. */
+.moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 118% 118%, rgba(16, 10, 48, 0.78) 0%, rgba(16, 10, 48, 0.42) 42%, transparent 68%);
+}
+.moon-cloud {
+  position: absolute;
+  left: -46%;
+  top: 52%;
+  width: 190%;
+  height: 34%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(207, 201, 242, 0.20) 30%, rgba(94, 242, 184, 0.13) 55%, rgba(207, 201, 242, 0.18) 78%, transparent);
+  filter: blur(9px);
+  animation: moon-cloud-drift 16s ease-in-out infinite alternate;
+}
+@keyframes moon-cloud-drift {
+  from { transform: translate3d(-16%, 0, 0); opacity: 0.45; }
+  50% { opacity: 1; }
+  to { transform: translate3d(20%, -7%, 0); opacity: 0.5; }
+}
+@media (max-width: 640px) {
+  .hero-navy > .moon-wrap { width: 62px; height: 62px; top: 18px; right: 20px; opacity: 0.92; }
+}
+
+/* Deeper, finer nebula so the sky has depth behind the moon. */
+body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E"),
+    radial-gradient(1100px 620px at 88% -12%, rgba(124, 77, 255, 0.52), rgba(76, 29, 149, 0.18) 46%, transparent 68%),
+    radial-gradient(900px 560px at -12% 28%, rgba(0, 214, 178, 0.26), rgba(0, 120, 140, 0.10) 48%, transparent 68%),
+    radial-gradient(820px 640px at 112% 92%, rgba(255, 92, 168, 0.20), rgba(150, 40, 120, 0.08) 50%, transparent 70%),
+    radial-gradient(640px 420px at 38% 62%, rgba(56, 89, 199, 0.16), transparent 66%),
+    linear-gradient(165deg, #070a24 0%, #100c34 42%, #1c0e3e 78%, #12082e 100%);
+  background-size: 160px 160px, 150% 150%, 150% 150%, 150% 150%, 150% 150%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-logo .logo-mark, .app-logo .logo-dot, .app-logo .logo-shine,
+  .hero-navy > .moon-wrap, .moon, .moon-cloud {
+    animation: none !important;
+  }
+  .app-logo .logo-shine { opacity: 0; }
+}
