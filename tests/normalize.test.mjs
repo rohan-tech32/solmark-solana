@@ -7,8 +7,9 @@ import { bucketFor, normalizeHoldings, normalizePnl, weeklyIndex } from "../src/
 
 test("buckets follow the spec", () => {
   assert.equal(bucketFor("USDC", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"), "cash");
-  assert.equal(bucketFor("PYUSD", "x"), "cash");
-  assert.equal(bucketFor("JitoSOL", "x"), "core");
+  assert.equal(bucketFor("PYUSD", "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo"), "cash");
+  assert.equal(bucketFor("SOL", "4dPsXmDnZz9YbSC92iV8PUrf8FRHqBGqUYwJqqehpump"), "longtail");
+  assert.equal(bucketFor("JitoSOL", "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn"), "core");
   assert.equal(bucketFor("PAXG", "C6oFsE8nXRDThzrMEQ5SxaNFGKoyyfWDDVPw37JKvPTe"), "core");
   assert.equal(bucketFor("SPYx", "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"), "core");
   assert.equal(bucketFor("BONK", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"), "longtail");

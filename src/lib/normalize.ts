@@ -8,23 +8,28 @@ import type { Bucket } from "./assets";
  * a field that cannot be found becomes null and the UI says so plainly.
  */
 
-const CASH_SYMBOLS = new Set(["USDC", "USDT", "PYUSD", "USDY", "USDS"]);
-const CORE_SYMBOLS = new Set(["SOL", "JITOSOL", "MSOL", "CBBTC", "WBTC", "WETH", "PAXG", "XAUT", "BSOL", "INF"]);
+// Bucket by verified mint only. Symbols can be copied by impostor tokens:
+// live audit found a memecoin named SOL that symbol matching put in core.
 const KNOWN_MINT_BUCKETS: Record<string, Bucket> = {
+  "11111111111111111111111111111111": "core",
   EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: "cash",
   Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB: "cash",
+  "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": "cash",
+  A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6: "cash",
+  USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA: "cash",
   So11111111111111111111111111111111111111112: "core",
   cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij: "core",
   C6oFsE8nXRDThzrMEQ5SxaNFGKoyyfWDDVPw37JKvPTe: "core",
   XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W: "core",
+  J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn: "core",
+  mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So: "core",
+  bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1: "core",
 };
 
 export function bucketFor(symbol: string, mint: string): Bucket {
-  const upper = (symbol || "").toUpperCase();
-  if (CASH_SYMBOLS.has(upper)) return "cash";
-  if (CORE_SYMBOLS.has(upper)) return "core";
+  if (KNOWN_MINT_BUCKETS[mint]) return KNOWN_MINT_BUCKETS[mint];
   if (mint.startsWith("Xs") && /x$/i.test(symbol || "")) return "core";
-  return KNOWN_MINT_BUCKETS[mint] ?? "longtail";
+  return "longtail";
 }
 
 type AnyRecord = Record<string, unknown>;
@@ -123,7 +128,7 @@ export function normalizeHoldings(payload: unknown): Holding[] {
     .filter((h) => h.valueUsd >= 0.01 || h.balance > 0)
     .filter((h) => h.valueUsd >= 0.01)
     .sort((a, b) => b.valueUsd - a.valueUsd)
-    .slice(0, 60);
+    .slice(0, 100);
 }
 
 export function normalizePnl(payload: unknown, holdings: Holding[]): PnlSummary {
@@ -216,14 +221,16 @@ export function normalizePnl(payload: unknown, holdings: Holding[]): PnlSummary 
       longTailNetPnlUsd = longTail.reduce((sum, s) => sum + s.pnlUsd, 0);
     }
   }
-  if (longTailInvestedUsd === null) {
-    const ltValue = holdings.filter((h) => h.bucket === "longtail").reduce((s, h) => s + h.valueUsd, 0);
-    longTailInvestedUsd = ltValue > 0 ? ltValue : null;
-  }
+  // Never present current long tail value as money invested. If CoinGecko
+  // did not report buys, invested stays unknown and the UI says so.
+  const noPnlHistory =
+    scored.length === 0 &&
+    (totalRealizedUsd === 0 || totalRealizedUsd === null) &&
+    (totalUnrealizedUsd === 0 || totalUnrealizedUsd === null);
   return {
-    totalRealizedUsd,
-    totalUnrealizedUsd,
-    netPnlUsd,
+    totalRealizedUsd: noPnlHistory ? null : totalRealizedUsd,
+    totalUnrealizedUsd: noPnlHistory ? null : totalUnrealizedUsd,
+    netPnlUsd: noPnlHistory ? null : netPnlUsd,
     longTailInvestedUsd,
     longTailNetPnlUsd,
     winCount,

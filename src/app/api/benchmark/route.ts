@@ -35,9 +35,11 @@ export async function GET() {
     const fxRates: Record<string, number> = {};
     const usdc = simple["usd-coin"] ?? {};
     for (const code of CURRENCIES.map((c) => c.code.toLowerCase())) {
-      if (typeof usdc[code] === "number") fxRates[code] = usdc[code];
+      // Normalize by the USDC dollar price so rates are per one USD,
+      // not per one USDC while it trades a fraction away from a dollar.
+      if (typeof usdc[code] === "number" && usdc.usd) fxRates[code] = usdc[code] / usdc.usd;
     }
-    if (!fxRates.usd) fxRates.usd = 1;
+    fxRates.usd = 1;
 
     const spotPricesUsd: Record<string, number> = {
       USDC: simple["usd-coin"]?.usd ?? 1,

@@ -59,6 +59,9 @@ const MINT_ICON: Record<string, Exclude<CryptoIconKey, "GENERIC">> = {
 
 export function cryptoIconKey(symbol: string, mint?: string | null): CryptoIconKey {
   if (mint && MINT_ICON[mint]) return MINT_ICON[mint];
+  // A mint we do not know must not borrow a famous logo by symbol alone.
+  // Live audit found an impostor SOL memecoin wearing the Solana logo.
+  if (mint) return "GENERIC";
   const s = (symbol || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (s === "WSOL") return "SOL";
   if (s === "WETH") return "ETH";

@@ -13,7 +13,7 @@ track. It answers three questions without trading dashboard clutter:
 3. How do I move money into verified real assets on Solana and save toward a
    goal in one click?
 
-Live URL: placeholder, to be filled in after deployment.
+Live URL: https://solmark-solana.vercel.app
 
 Data by CoinGecko API.
 
