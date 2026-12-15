@@ -15,8 +15,9 @@ export async function GET(request: Request) {
     return Response.json({ error: "That is not a valid Solana address. Paste a full mainnet public key." }, { status: 400 });
   }
 
-  const [balancesRes, pnlRes, tradesRes] = await Promise.allSettled([
-    coingeckoGet<unknown>(`/onchain/wallets/${address}/balances?networks=solana&per_page=100`, 60),
+  const [balancesRes, balancesPage2Res, pnlRes, tradesRes] = await Promise.allSettled([
+    coingeckoGet<unknown>(`/onchain/wallets/${address}/balances?networks=solana&per_page=100&page=1`, 60),
+    coingeckoGet<unknown>(`/onchain/wallets/${address}/balances?networks=solana&per_page=100&page=2`, 60),
     coingeckoGet<unknown>(`/onchain/wallets/${address}/pnl?networks=solana&per_page=300`, 120),
     coingeckoGet<unknown>(`/onchain/networks/solana/wallets/${address}/trades`, 120),
   ]);
@@ -25,7 +26,16 @@ export async function GET(request: Request) {
     return errorResponse(balancesRes.reason);
   }
 
-  const holdings = normalizeHoldings(balancesRes.value);
+  // Large wallets hold more than one page. Merge page 2 and dedupe by mint,
+  // so totals and buckets are not silently cut at the first 100 holdings.
+  const byMint = new Map<string, ReturnType<typeof normalizeHoldings>[number]>();
+  for (const h of normalizeHoldings(balancesRes.value)) byMint.set(h.mint, h);
+  if (balancesPage2Res.status === "fulfilled") {
+    for (const h of normalizeHoldings(balancesPage2Res.value)) {
+      if (!byMint.has(h.mint)) byMint.set(h.mint, h);
+    }
+  }
+  const holdings = [...byMint.values()].sort((a, b) => b.valueUsd - a.valueUsd);
   const warnings: string[] = [];
   const pnl =
     pnlRes.status === "fulfilled"
