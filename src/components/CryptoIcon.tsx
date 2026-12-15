@@ -30,7 +30,10 @@ const LOGO_FILE: Record<Exclude<CryptoIconKey, "GENERIC">, string> = {
 /** Mint to logo, so a token shows its real logo even if the data source
  *  sends an odd symbol. Mints verified via CoinGecko platforms. */
 const MINT_ICON: Record<string, Exclude<CryptoIconKey, "GENERIC">> = {
+  // Native SOL: CoinGecko balances report this mint, not wrapped SOL.
+  "11111111111111111111111111111111": "SOL",
   So11111111111111111111111111111111111111112: "SOL",
+  "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": "PYUSD",
   EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: "USDC",
   Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB: "USDT",
   cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij: "CBBTC",

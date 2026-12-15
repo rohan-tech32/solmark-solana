@@ -43,6 +43,40 @@ export async function GET(request: Request) {
   }
   const [pnlRes, tradesRes] = restRes.slice(4);
   const holdings = [...byMint.values()].sort((a, b) => b.valueUsd - a.valueUsd);
+
+  // CoinGecko balances carry no logo field, so every live holding arrived
+  // with imageUrl null and only local known mints showed a logo. Enrich the
+  // top holdings with the real token logo: CoinGecko onchain token first,
+  // Jupiter token list icon as fallback. Cached 30 minutes per mint.
+  const needLogo = holdings.filter((h) => !h.imageUrl).slice(0, 30);
+  await Promise.allSettled(
+    needLogo.map(async (h) => {
+      try {
+        const token = await coingeckoGet<{
+          data?: { attributes?: { image_url?: string | null } };
+        }>(`/onchain/networks/solana/tokens/${h.mint}`, 1800);
+        const url = token.data?.attributes?.image_url;
+        if (url) {
+          h.imageUrl = url;
+          return;
+        }
+      } catch {
+        // fall through to Jupiter
+      }
+      try {
+        const res = await fetch(
+          `https://lite-api.jup.ag/tokens/v2/search?query=${h.mint}`,
+          { headers: { accept: "application/json" }, cache: "no-store" },
+        );
+        if (!res.ok) return;
+        const rows = (await res.json()) as { id?: string; icon?: string }[];
+        const hit = rows.find((r) => r.id === h.mint && r.icon);
+        if (hit?.icon) h.imageUrl = hit.icon;
+      } catch {
+        // initials disc remains for truly unknown tokens
+      }
+    }),
+  );
   const warnings: string[] = [];
   const pnl =
     pnlRes.status === "fulfilled"

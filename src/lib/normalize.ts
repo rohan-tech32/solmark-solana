@@ -120,7 +120,18 @@ export function normalizeHoldings(payload: unknown): Holding[] {
       reserveUsd,
       realizedUsd: num(attrs.realized_pnl_usd, attrs.realized_pnl, attrs.realized_profit_usd),
       unrealizedUsd: num(attrs.unrealized_pnl_usd, attrs.unrealized_pnl, attrs.unrealized_profit_usd),
-      imageUrl: str(attrs.image_url, token.image_url, attrs.logo_url) || null,
+      imageUrl:
+        str(
+          attrs.image_url,
+          token.image_url,
+          attrs.logo_url,
+          token.logo_url,
+          attrs.image,
+          token.image,
+          attrs.logo,
+          attrs.icon,
+          token.icon,
+        ) || null,
       decimals,
     });
   }
